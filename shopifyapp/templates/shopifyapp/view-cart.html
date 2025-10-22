@@ -1,0 +1,30 @@
+{% extends 'shopifyapp/base.html' %}
+{% load static %}
+
+{% block head %}
+
+<title>shopifyapp-View-Cart</title>
+
+{% endblock %}
+
+
+{% block body %}
+    <br>
+
+    {% for item in cart_items %}
+    <h3>{{ item.product.name }}</h3>
+    <img src="{{ item.product.image.url }}" alt="image is missing" height="200px" width="200px">
+    <p>Product Price: {{ item.product.selling_price }} <br> Product Qty ::    <a href="{% url 'shopify:remove_product' item.id %}">➖</a> {{ item.quantity }} <a href="{% url 'shopify:add-to-cart' item.product.id %}">➕</a></p>
+    <br>
+    <p> Total price of product :: {{ item.get_total_item_price }}</p>
+     
+    <hr>
+    <hr>
+
+    {% endfor %}
+    
+    <p> Total price of cart/Bill :: {{ cart.get_total_cart_price }}</p>
+
+    <p> Pay Now </p>
+{% endblock %}
+
